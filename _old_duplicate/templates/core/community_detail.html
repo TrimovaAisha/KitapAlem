@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}KitapAlem — {{ community.name }}{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>{{ community.name }}</h2>
+    {% if community.image %}<img class="cover" src="{{ community.image.url }}" style="height:260px;">{% endif %}
+    <p>{{ community.description|linebreaks }}</p>
+
+    {% if user.is_authenticated %}
+      {% if is_member %}
+        <a class="btn" href="{% url 'community_chat' community.pk %}">{% trans "Открыть чат" %}</a>
+      {% else %}
+        <a class="btn" href="{% url 'community_join' community.pk %}">{% trans "Вступить" %}</a>
+      {% endif %}
+    {% else %}
+      <p class="muted">{% trans "Войди, чтобы вступить и писать в чат." %}</p>
+    {% endif %}
+
+    <h3 style="margin-top:18px;">{% trans "Правила" %}</h3>
+    <div class="muted">{{ community.rules_text|linebreaks }}</div>
+  </div>
+{% endblock %}

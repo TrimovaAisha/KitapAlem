@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}KitapAlem — {% trans "Новое объявление" %}{% endblock %}
+
+{% block content %}
+  <h2>{% trans "Новое объявление" %}</h2>
+
+  <div class="card">
+    <form method="post" class="form" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% include "core/partials/render_form.html" with form=form %}
+      <button class="btn" type="submit">{% trans "Создать" %}</button>
+    </form>
+  </div>
+{% endblock %}

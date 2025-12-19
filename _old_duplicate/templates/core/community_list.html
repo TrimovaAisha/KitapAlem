@@ -1,0 +1,56 @@
+{% extends "core/base.html" %}
+{% load static i18n %}
+
+{% block title %}KitapAlem — {% trans "Сообщества" %}{% endblock %}
+
+{% block content %}
+<style>
+  .app-container{max-width:900px;margin:0 auto;padding:20px;}
+  .page-title-badge{display:inline-block;background:#d5d8a0;padding:10px 18px;border-radius:25px;font-family:"Playfair Display",serif;font-size:22px;margin:10px 0 18px;}
+  .community-item{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 6px rgba(0,0,0,.08); text-decoration:none; color:inherit;}
+  .community-item img{width:120px;height:120px;object-fit:cover;border-radius:12px;background:#eee;}
+  .community-info h3{margin:0 0 6px;font-size:18px;}
+  .community-info p{margin:3px 0;font-size:14px;line-height:1.35;}
+  .meta{color:#666;font-size:13px;margin-top:8px;}
+  .pill{display:inline-block;background:#d5d8a0;border-radius:999px;padding:6px 12px;font-size:13px;}
+  .toprow{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;}
+</style>
+
+<div class="app-container">
+  <div class="toprow">
+    <div class="page-title-badge">{% trans "Каталог" %} • {% trans "Сообщества" %}</div>
+    {% if user.is_authenticated %}
+      <a class="btn" href="{% url 'community_create' %}">
+        <i class="fa-solid fa-users"></i> {% trans "Создать сообщество" %}
+      </a>
+    {% endif %}
+  </div>
+
+  {% for c in communities %}
+    <a href="{% url 'community_detail' c.pk %}" class="community-item">
+      {% if c.image %}
+        <img src="{{ c.image.url }}" alt="{{ c.name }}">
+      {% else %}
+        <img src="{% static 'assets/community-placeholder.jpg' %}" alt="{% trans "Сообщество" %}">
+      {% endif %}
+
+      <div class="community-info">
+        <h3>{{ c.name }}</h3>
+        {% if c.description %}
+          <p>{{ c.description|truncatechars:180 }}</p>
+        {% endif %}
+        <div class="meta">
+          <span class="pill">{{ c.created_at|date:"d.m.Y" }}</span>
+          {% if c.is_private %}
+            <span class="pill">{% trans "Приватное" %}</span>
+          {% else %}
+            <span class="pill">{% trans "Открытое" %}</span>
+          {% endif %}
+        </div>
+      </div>
+    </a>
+  {% empty %}
+    <p>{% trans "Сообществ пока нет." %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

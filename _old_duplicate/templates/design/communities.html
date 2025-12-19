@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сообщества</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FDFFDA;
+            font-family: "Times New Roman", Times, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        a{
+            text-decoration: none;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #E2E5BA;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #000;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-link span {
+            font-size: 32px;
+            margin-right: 10px;
+            line-height: 0.8;
+        }
+
+        .page-title-badge {
+            background:#FDFFDA;
+            border-radius: 30px;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: #000;
+            margin-bottom: 40px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .community-item {
+            background:#FDFFDA;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            cursor: pointer;
+        }
+
+        .community-item img {
+            width: 100px;
+            height: 100px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        .community-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .community-info h3 {
+            font-size: 18px;
+            font-weight: 900;
+            margin-top: 0;
+            margin-bottom: 5px;
+            color: #000;
+        }
+
+        .community-info p {
+            font-size: 15px;
+            line-height: 1.4;
+            color: #1a1a1a;
+            font-weight: 400;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <a href="katalog.html" class="back-link">
+            <span>&#10094;</span> Каталог
+        </a>
+
+        <div class="page-title-badge">
+            Сообщества
+        </div>
+
+        <div class="community-item">
+            <img src="images.jpg" alt="Сообщество Гермес">
+            <a href="hermes.html"><div class="community-info">
+                <h3>Сообщество Гермес</h3>
+                <p>Присоединяйтесь в наше сообщество любителей дарк академии</p>
+            </div></a>
+        </div>
+
+        <div class="community-item">
+            <img src="" alt="">
+            <div class="community-info">
+                <h3></h3>
+                <p></p>
+            </div>
+        </div>
+
+        <div class="community-item">
+            <img src="" alt="">
+            <div class="community-info">
+                <h3></h3>
+                <p></p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Alem — Регистрация</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: #35516a;
+            position: relative;
+        }
+        .bg-oval { position: absolute; border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+        .oval-1 { width: 1100px; height: 630px; background: #f7f7cc; z-index: 1; }
+        .oval-2 { width: 900px; height: 520px; background: #436b8f; z-index: 2; }
+        .oval-3 { width: 480px; height: 480px; background: #d6d6d6; z-index: 3; }
+        .card {
+            position: relative;
+            z-index: 10;
+            width: 340px;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .icon { font-size: 40px; margin-bottom: 10px; }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+        .btn-submit {
+            background: #35516a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            margin-top: 15px;
+        }
+        .profile-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 10px auto;
+            display: block;
+            border: 3px solid #35516a;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-oval oval-1"></div>
+    <div class="bg-oval oval-2"></div>
+    <div class="bg-oval oval-3"></div>
+
+    <div class="card">
+        <div class="icon">Book</div>
+        <h2>Kitap Alem</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div style="color: green; margin: 10px 0;">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            {{ form.username }}
+            {{ form.email }}
+            {{ form.password1 }}
+            {{ form.password2 }}
+            <label>День рождения</label>
+            {{ form.birthday }}
+            <label>Город</label>
+            {{ form.city }}
+
+            <label>Фото профиля (необязательно)</label>
+            {{ form.profile_image }}
+            {% if form.profile_image.value %}
+                <img src="{{ form.profile_image.value.url }}" class="profile-preview">
+            {% endif %}
+
+            <button type="submit" class="btn-submit">Register</button>
+        </form>
+    </div>
+</body>
+</html>

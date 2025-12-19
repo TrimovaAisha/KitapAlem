@@ -1,0 +1,49 @@
+{% extends "core/base.html" %}
+{% load static i18n %}
+
+{% block title %}KitapAlem — {% trans "Главная" %}{% endblock %}
+
+{% block content %}
+  <h2 style="font-family: 'Playfair Display', serif; margin: 18px 0 8px;">{% trans "Новинки" %}</h2>
+  <div class="grid">
+    {% for l in listings %}
+      <a href="{% url 'listing_detail' l.pk %}" class="card">
+        {% if l.book.cover %}
+          <img src="{{ l.book.cover.url }}" alt="{{ l.book.title }}">
+        {% else %}
+          <img src="{% static 'assets/images.jpg' %}" alt="{% trans "Обложка" %}">
+        {% endif %}
+        <div>
+          <div class="card-title">{{ l.book.title }}</div>
+          <p class="muted">{{ l.book.author }}</p>
+          <p>{{ l.text|default:""|truncatechars:110 }}</p>
+          <p class="muted">{% trans "Город:" %} {{ l.city|default:l.owner.city }} • {% trans "Жанр:" %} {{ l.genre.name }}</p>
+        </div>
+      </a>
+    {% empty %}
+      <div class="panel">
+        {% trans "Пока нет объявлений. Добавь жанры/книги в админке и создай объявление." %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <h2 style="font-family: 'Playfair Display', serif; margin: 8px 0 8px;">{% trans "Новые сообщества" %}</h2>
+  <div class="grid">
+    {% for c in communities %}
+      <a href="{% url 'community_detail' c.pk %}" class="card">
+        {% if c.image %}
+          <img src="{{ c.image.url }}" alt="{{ c.name }}">
+        {% else %}
+          <img src="{% static 'assets/photo_5298698069748682936_y.jpg' %}" alt="{% trans "Сообщество" %}">
+        {% endif %}
+        <div>
+          <div class="card-title">{{ c.name }}</div>
+          <p>{{ c.description|default:""|truncatechars:140 }}</p>
+          <p class="muted">{% trans "Создано:" %} {{ c.created_at|date:"d.m.Y" }}</p>
+        </div>
+      </a>
+    {% empty %}
+      <div class="panel">{% trans "Пока нет сообществ." %}</div>
+    {% endfor %}
+  </div>
+{% endblock %}

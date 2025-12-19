@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Kitap Alem – Профиль</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f4f1d5;
+      font-family: Inter, sans-serif;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 80px;
+      position: relative;
+      top:20px;
+    }
+    .search a{
+      text-decoration: none;
+      color: black;
+    }
+    .logo a {
+       text-decoration: none;
+       color: black;
+    }
+    
+    /* СТИЛИ ДЛЯ ВЫПАДАЮЩЕГО МЕНЮ "НАСТРОЙКИ" */
+    .settings-dropdown {
+      position: absolute;
+      right: 12px;
+      top: 102px;
+      display: inline-block;
+      z-index: 10;
+    }
+    .settings-btn {
+      background: #b6d89a;
+      border-radius: 25px;
+      padding: 10px 26px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+      color: black;
+      text-decoration: none;
+    }
+    .settings-btn:hover {
+      background: #a0c884;
+    }
+    .settings-content {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 180px;
+      border-radius: 10px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 11;
+      overflow: hidden;
+      margin-top: 5px;
+      right: 0;
+      padding: 0;
+    }
+    .settings-dropdown:hover .settings-content {
+      display: block;
+    }
+    .login-link {
+      color: #333;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      transition: background-color 0.3s;
+      font-weight: 500;
+      border-bottom: 1px solid #eee;
+    }
+    .login-link:hover {
+      background-color: #f1f1f1;
+      color: #2c5c1e;
+    }
+    .language-section {
+      padding: 10px 16px;
+    }
+    .language-label {
+      display: block;
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    .language-section a {
+      color: #333;
+      padding: 8px 0;
+      text-decoration: none;
+      display: block;
+      text-align: left;
+      transition: background-color 0.3s;
+      font-weight: 500;
+      border-radius: 4px;
+      padding-left: 8px;
+    }
+    .language-section a:hover {
+      background-color: #f1f1f1;
+      color: #2c5c1e;
+      padding-left: 12px;
+    }
+    .settings-btn::after {
+      content: " ▼";
+      font-size: 12px;
+    }
+    
+    .search {
+      position: absolute;
+      right: 30px;
+      top: 205px;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 1;
+    }
+    .logo {
+      text-align: center;
+      flex-grow: 1;
+    }
+    .logo span {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 26px;
+      position: relative;
+      left:90px;
+      top: 40px; 
+    }
+    .logo h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 64px;
+      margin: 0;
+    }
+    .menu {
+        display: flex;
+        justify-content: center;
+        gap: 140px;
+        margin: 45px 0;
+        font-family: "Playfair Display", serif;
+        font-size: 26px;
+    }
+    .menu a {
+        color: black;
+        text-decoration: none;
+    }
+    .menu a:hover {
+      color: #777;
+    }
+    .profile-box {
+      width: 80%;
+      margin:18px 80px;
+      display: flex;
+      gap: 50px;
+    }
+    .profile-box img {
+      width: 220px;
+      border-radius: 10px;
+    }
+    .profile-info h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .location {
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+    .profile-links {
+      display: flex;
+      gap: 50px;
+      font-weight: 500;
+    }
+    .cards {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+    .card {
+      width: 2000px;
+      height: 150px;
+      background: #e2e5ba;
+      display: flex;
+      gap: 20px;
+      padding: 15px 20px;
+    }
+    .card img {
+      width: 110px;
+      border-radius: 6px;
+    }
+    .card-title {
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .profile-links a {
+      color: black;      
+      text-decoration: none; 
+      transition: 0.3s;  
+    }
+    .profile-links a:hover {
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <!-- ЗАМЕНА НА ВЫПАДАЮЩЕЕ МЕНЮ "НАСТРОЙКИ" -->
+    <div class="settings-dropdown">
+      <button class="settings-btn">Настройки</button>
+      <div class="settings-content">
+        <a href="index.html" class="login-link">Войти</a>
+        <div class="language-section">
+          <span class="language-label">Язык:</span>
+          <a href="index-kz.html">Казахский</a>
+          <a href="index.html">Русский</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="logo">
+      <span>alem</span>
+      <h1><a href="base.html">Kitap</a></h1>
+    </div>
+    <div class="search"><a href="search.html">🔍</a></div>
+  </div>
+  <div class="menu">
+    <a href="katalog.html">Каталог</a>
+    <a href="market.html">Маркет</a>
+    <a href="chat.html">Чаты</a>
+    <a href="prof.html">Профиль</a>
+  </div>
+  <div class="profile-box">
+    <img src="photo_5298698069748682936_y.jpg" alt="Фото профиля">
+    <div class="profile-info">
+      <h2>Джон Хендерсон</h2>
+      <div class="location">
+        <i class="fas fa-location-dot"></i> Астана
+      </div>
+      <div class="profile-links">
+        <div><i class="fas fa-cart-shopping"></i><a href="profbook.html">Объявления</a></div>
+        <div><i class="fas fa-users"></i><a href="profs.html">Сообщества</a></div>
+        <div><i class="fas fa-file-circle-plus"></i><a href="exchange.html">Добавить</a></div>
+        <div><i class="fas fa-bullhorn"></i><a href="zayavki.html">Заявки</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card">
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}KitapAlem — {% trans "Регистрация" %}{% endblock %}
+
+{% block content %}
+<style>
+  body { background:#f6f7f2; }
+  h2 { text-align:center; margin-bottom:18px; color:#2f2f2f; font-size:26px; }
+
+  .card{
+    background:#fff; border-radius:18px; padding:24px;
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+    margin:0 auto;
+  }
+
+  .form label{font-size:14px;color:#555;margin-bottom:4px;display:block;}
+  .form input, .form select, .form textarea{
+    width:100%; padding:10px 12px; border-radius:12px;
+    border:1px solid #ddd; margin-bottom:14px; font-size:14px;
+  }
+  .form input:focus, .form select:focus, .form textarea:focus{
+    outline:none; border-color:#6b6f2c; box-shadow:0 0 0 2px rgba(107,111,44,.15);
+  }
+
+  .btn{
+    width:100%; padding:11px; border-radius:14px;
+    background:#6b6f2c; color:#fff; font-size:15px; font-weight:600;
+    border:none; cursor:pointer; transition:background .2s, transform .1s;
+  }
+  .btn:hover{ background:#5c6026; transform:translateY(-1px); }
+
+  .errorlist{
+    background:#fff3f3; border:1px solid #ffd1d1; color:#a30000;
+    border-radius:10px; padding:10px 12px; margin-bottom:14px;
+    font-size:13px; list-style:none;
+  }
+</style>
+
+<h2>{% trans "Зарегистрируйтесь" %}</h2>
+
+<div class="card" style="max-width:420px">
+  <form method="post" action="{{ request.path }}" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">{% trans "Зарегистрироваться" %}</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "core/base.html" %}
+{% load static i18n %}
+
+{% block title %}KitapAlem — {% trans "Маркет" %}{% endblock %}
+{% block content %}
+<style>
+  .app-container{max-width:900px;margin:0 auto;padding:20px;}
+  .page-title-badge{display:inline-block;background:#d5d8a0;padding:10px 18px;border-radius:25px;font-family:"Playfair Display",serif;font-size:22px;margin:10px 0 18px;}
+  .book-item{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 6px rgba(0,0,0,.08);}
+  .book-item img{width:110px;height:150px;object-fit:cover;border-radius:10px;background:#eee;}
+  .book-info h3{margin:0 0 6px;font-size:18px;}
+  .book-info p{margin:3px 0;font-size:14px;line-height:1.35;}
+  .meta{color:#666;font-size:13px;margin-top:8px;}
+  .actions{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;}
+  .pill{display:inline-block;background:#d5d8a0;border-radius:999px;padding:6px 12px;font-size:13px;}
+  .toprow{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;}
+</style>
+
+<div class="app-container">
+  <div class="toprow">
+    <div class="page-title-badge">{% trans "Маркет • Объявления" %}</div>
+    {% if user.is_authenticated %}
+      <a class="btn" href="{% url 'listing_create' %}">
+        <i class="fa-solid fa-file-circle-plus"></i> {% trans "Добавить объявление" %}
+      </a>
+    {% endif %}
+  </div>
+
+  {% for l in listings %}
+    <a href="{% url 'listing_detail' l.pk %}" class="book-item">
+      {% if l.book.cover %}
+        <img src="{{ l.book.cover.url }}" alt="{{ l.book.title }}">
+      {% else %}
+        <img src="{% static 'assets/book-placeholder.jpg' %}" alt="{% trans "Книга" %}">
+      {% endif %}
+      <div class="book-info">
+        <h3>{{ l.book.title }}</h3>
+        <p><b>{% trans "Автор:" %}</b> {{ l.book.author }}</p>
+        {% if l.text %}<p>{{ l.text|truncatechars:160 }}</p>{% endif %}
+        <div class="meta">
+          <span class="pill"><i class="fa-solid fa-location-dot"></i> {{ l.city|default:"—" }}</span>
+          <span class="pill"><i class="fa-solid fa-tags"></i> {{ l.genre.name }}</span>
+          <span class="pill"><i class="fa-regular fa-clock"></i> {{ l.created_at|date:"d.m.Y H:i" }}</span>
+        </div>
+        <div class="actions">
+          <span class="btn">{% trans "Открыть" %}</span>
+        </div>
+      </div>
+    </a>
+  {% empty %}
+    <p class="muted">
+      {% trans "Пока нет объявлений." %}
+      {% if user.is_authenticated %}
+        {% trans "Нажми “Добавить объявление”." %}
+      {% endif %}
+    </p>
+  {% endfor %}
+</div>
+{% endblock %}

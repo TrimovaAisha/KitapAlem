@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}KitapAlem — {% trans "Вход" %}{% endblock %}
+{% block content %}
+  <h2>{% trans "Вход" %}</h2>
+  <div class="card">
+    <form method="post" action="/accounts/login/" class="form">
+      {% csrf_token %}
+      {% include "core/partials/render_form.html" with form=form %}
+      <button class="btn" type="submit">{% trans "Войти" %}</button>
+    </form>
+    <div style="margin-top:12px;">
+      <a class="btn" href="/accounts/google/login/">{% trans "Войти" %} через Google</a>
+    </div>
+    <p class="muted" style="margin-top:10px;">{% trans "Нет аккаунта?" %} <a href="/accounts/signup/"><b>{% trans "Регистрация" %}</b></a></p>
+  </div>
+{% endblock %}

@@ -1,0 +1,558 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: KitapAlem\n"
+"POT-Creation-Date: 2025-12-17 21:51+0000\n"
+"PO-Revision-Date: 2025-12-17 21:51+0000\n"
+"Last-Translator: ChatGPT\n"
+"Language-Team: kk\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+msgid "user"
+msgstr "пайдаланушы"
+
+msgid "Аватар"
+msgstr "Аватар"
+
+msgid "Автор"
+msgstr "Автор"
+
+msgid "Автор:"
+msgstr "Автор:"
+
+msgid "Администратор"
+msgstr "Әкімші"
+
+msgid "Адрес электронной почты"
+msgstr "Электрондық пошта мекенжайы"
+
+msgid "В ожидании"
+msgstr "Күтуде"
+
+msgid "Введите слово: город, книга, жанр..."
+msgstr "Сөз енгізіңіз: қала, кітап, жанр..."
+
+msgid "Введите сообщение..."
+msgstr "Хабарлама енгізіңіз..."
+
+msgid "Владелец"
+msgstr "Иесі"
+
+msgid "Войди, чтобы вступить и писать в чат."
+msgstr "Кіру үшін және чатқа жазу үшін жүйеге кіріңіз."
+
+msgid "Войти"
+msgstr "Кіру"
+
+msgid "Всего:"
+msgstr "Барлығы:"
+
+msgid "Вступить"
+msgstr "Қосылу"
+
+msgid "Вход"
+msgstr "Кіру"
+
+msgid "Входящие"
+msgstr "Кіріс"
+
+msgid "Входящие:"
+msgstr "Кіріс:"
+
+msgid "Вы пока не вступили ни в одно сообщество."
+msgstr "Сіз әлі бірде-бір қауымдастыққа қосылған жоқсыз."
+
+msgid "Вы уверены, что хотите выйти из аккаунта?"
+msgstr "Аккаунттан шығуды шынымен қалайсыз ба?"
+
+msgid "Выберите город"
+msgstr "Қаланы таңдаңыз"
+
+msgid "Выберите город из Казахстана."
+msgstr "Қазақстан қаласын таңдаңыз."
+
+msgid "Выберите жанр"
+msgstr "Жанрды таңдаңыз"
+
+msgid "Выберите жанр "
+msgstr "Жанрды таңдаңыз"
+
+msgid "Выберите жанр  "
+msgstr "Жанрды таңдаңыз"
+
+msgid "Выберите книгу, которую предлагаете взамен (необязательно)"
+msgstr "Айырбасқа ұсынатын кітабыңызды таңдаңыз (міндетті емес)"
+
+msgid "Выбор жанра"
+msgstr "Жанрды таңдау"
+
+msgid "Выбрать"
+msgstr "Таңдау"
+
+msgid "Выбрать жанр"
+msgstr "Жанрды таңдау"
+
+msgid "Выйти"
+msgstr "Шығу"
+
+msgid "Выход"
+msgstr "Шығу"
+
+msgid "Главная"
+msgstr "Басты бет"
+
+msgid "Город"
+msgstr "Қала"
+
+msgid "Город не указан"
+msgstr "Қала көрсетілмеген"
+
+msgid "Город:"
+msgstr "Қала:"
+
+msgid "Дата рождения"
+msgstr "Туған күні"
+
+msgid "Дата создания"
+msgstr "Құрылған күні"
+
+msgid "Диалог"
+msgstr "Диалог"
+
+msgid "Диалог:"
+msgstr "Диалог:"
+
+msgid "Добавить объявление"
+msgstr "Хабарландыру қосу"
+
+msgid "Доступно"
+msgstr "Қолжетімді"
+
+msgid "Жанр"
+msgstr "Жанр"
+
+msgid "Жанр:"
+msgstr "Жанр:"
+
+msgid "Жанров пока нет. Добавь жанры через админку."
+msgstr "Жанрлар әзірге жоқ. Әкімшілік панель арқылы жанр қосыңыз."
+
+msgid "Жанры берутся из базы данных."
+msgstr "Жанрлар дерекқордан алынады."
+
+msgid "Завершено"
+msgstr "Аяқталды"
+
+msgid "Завершить"
+msgstr "Аяқтау"
+
+msgid "Заполнить профиль"
+msgstr "Профильді толтыру"
+
+msgid "Зарегистрироваться"
+msgstr "Тіркелу"
+
+msgid "Зарегистрируйтесь"
+msgstr "Тіркеліңіз"
+
+msgid "Зарезервировано"
+msgstr "Резервте"
+
+msgid "Заявка на обмен"
+msgstr "Айырбас өтінімі"
+
+msgid "Заявки"
+msgstr "Өтінімдер"
+
+msgid "Заявки на обмен"
+msgstr "Айырбас өтінімдері"
+
+msgid "Искать"
+msgstr "Іздеу"
+
+msgid "Исходящие"
+msgstr "Шығыс"
+
+msgid "Исходящие:"
+msgstr "Шығыс:"
+
+msgid "Картинка"
+msgstr "Сурет"
+
+msgid "Каталог"
+msgstr "Каталог"
+
+msgid "Книга"
+msgstr "Кітап"
+
+msgid "Личные"
+msgstr "Жеке"
+
+msgid "Личные чаты"
+msgstr "Жеке чаттар"
+
+msgid "Маркет"
+msgstr "Маркет"
+
+msgid "Модератор"
+msgstr "Модератор"
+
+msgid "Мои объявления"
+msgstr "Менің хабарландыруларым"
+
+msgid "Мои сообщества"
+msgstr "Менің қауымдастықтарым"
+
+msgid "Нажми “Добавить объявление”."
+msgstr "“Хабарландыру қосу” түймесін басыңыз."
+
+msgid "Название"
+msgstr "Атауы"
+
+msgid "Название книги"
+msgstr "Кітап атауы"
+
+msgid "Найти"
+msgstr "Табу"
+
+msgid "Написать"
+msgstr "Жазу"
+
+msgid "Написать владельцу"
+msgstr "Иесіне жазу"
+
+msgid "Настройки"
+msgstr "Баптаулар"
+
+msgid "Нет аккаунта?"
+msgstr "Аккаунт жоқ па?"
+
+msgid "Нет входящих заявок."
+msgstr "Кіріс өтінімдер жоқ."
+
+msgid "Нет исходящих заявок."
+msgstr "Шығыс өтінімдер жоқ."
+
+msgid "Нет личных чатов."
+msgstr "Жеке чаттар жоқ."
+
+msgid "Нет совпадений по объявлениям."
+msgstr "Хабарландырулар бойынша сәйкестік табылмады."
+
+msgid "Нет совпадений по сообществам."
+msgstr "Қауымдастықтар бойынша сәйкестік табылмады."
+
+msgid "Новинки"
+msgstr "Жаңалықтар"
+
+msgid "Новое объявление"
+msgstr "Жаңа хабарландыру"
+
+msgid "Новое сообщество"
+msgstr "Жаңа қауымдастық"
+
+msgid "Новые сообщества"
+msgstr "Жаңа қауымдастықтар"
+
+msgid "Обложка"
+msgstr "Мұқаба"
+
+msgid "Обменено"
+msgstr "Айырбасталды"
+
+msgid "Объявления"
+msgstr "Хабарландырулар"
+
+msgid "Описание"
+msgstr "Сипаттама"
+
+msgid "Описание книги"
+msgstr "Кітап сипаттамасы"
+
+msgid "Описание объявления:"
+msgstr "Хабарландыру сипаттамасы:"
+
+msgid "Отклонить"
+msgstr "Қабылдамау"
+
+msgid "Открытое"
+msgstr "Ашық"
+
+msgid "Открыть"
+msgstr "Ашу"
+
+msgid "Открыть диалог"
+msgstr "Диалогты ашу"
+
+msgid "Открыть заявки"
+msgstr "Өтінімдерді ашу"
+
+msgid "Открыть маркет"
+msgstr "Маркетке өту"
+
+msgid "Открыть чат"
+msgstr "Чатты ашу"
+
+msgid "Открыть чат сообщества"
+msgstr "Қауымдастық чатын ашу"
+
+msgid "Открыть чаты"
+msgstr "Чаттарға өту"
+
+msgid "Отличное"
+msgstr "Өте жақсы"
+
+msgid "Отмена"
+msgstr "Бас тарту"
+
+msgid "Отменено"
+msgstr "Бас тартылды"
+
+msgid "Отправить"
+msgstr "Жіберу"
+
+msgid "Отправить заявку"
+msgstr "Өтінім жіберу"
+
+msgid "Отправить заявку на обмен"
+msgstr "Айырбасқа өтінім жіберу"
+
+msgid "Подтвердить"
+msgstr "Растау"
+
+msgid "Подтверждено"
+msgstr "Расталды"
+
+msgid "Поиск"
+msgstr "Іздеу"
+
+msgid "Пока нет личных чатов. Открой профиль пользователя и нажми «Написать»."
+msgstr "Әзірге жеке чаттар жоқ. Пайдаланушы профиліне кіріп, «Жазу» түймесін басыңыз."
+
+msgid "Пока нет объявлений."
+msgstr "Әзірге хабарландырулар жоқ."
+
+msgid "Пока нет объявлений. Добавь жанры/книги в админке и создай объявление."
+msgstr "Әзірге хабарландырулар жоқ. Әкімшілік панельде жанр/кітап қосып, хабарландыру жасаңыз."
+
+msgid "Пока нет сообществ."
+msgstr "Әзірге қауымдастықтар жоқ."
+
+msgid "Пока сообщений нет."
+msgstr "Әзірге хабарламалар жоқ."
+
+msgid "Пользователей не найдено."
+msgstr "Пайдаланушылар табылмады."
+
+msgid "Пользователи"
+msgstr "Пайдаланушылар"
+
+msgid "Правила"
+msgstr "Ережелер"
+
+msgid "Правила сообщества"
+msgstr "Қауымдастық ережелері"
+
+msgid "Приватное"
+msgstr "Жабық"
+
+msgid "Приватное сообщество"
+msgstr "Жабық қауымдастық"
+
+msgid "Профиль"
+msgstr "Профиль"
+
+msgid "Регистрация"
+msgstr "Тіркелу"
+
+msgid "Редактировать"
+msgstr "Өңдеу"
+
+msgid "Роль"
+msgstr "Рөл"
+
+msgid "Роль:"
+msgstr "Рөл:"
+
+msgid "Сбросить"
+msgstr "Тазалау"
+
+msgid "Создано:"
+msgstr "Құрылған:"
+
+msgid "Создать"
+msgstr "Құру"
+
+msgid "Создать аккаунт"
+msgstr "Аккаунт құру"
+
+msgid "Создать сообщество"
+msgstr "Қауымдастық құру"
+
+msgid "Сообществ пока нет."
+msgstr "Қауымдастықтар әзірге жоқ."
+
+msgid "Сообщества"
+msgstr "Қауымдастықтар"
+
+msgid "Сообщество"
+msgstr "Қауымдастық"
+
+msgid "Состояние"
+msgstr "Күйі"
+
+msgid "Состояние:"
+msgstr "Күйі:"
+
+msgid "Сохранить"
+msgstr "Сақтау"
+
+msgid "Статус"
+msgstr "Мәртебе"
+
+msgid "Статус:"
+msgstr "Мәртебе:"
+
+msgid "Ты ещё не вступил(а) ни в одно сообщество."
+msgstr "Сіз әлі бірде-бір қауымдастыққа қосылған жоқсыз."
+
+msgid "Ты отправил(а) заявку пользователю"
+msgstr "Сіз өтінімді пайдаланушыға жібердіңіз"
+
+msgid "Удовлетворительное"
+msgstr "Қанағаттанарлық"
+
+msgid "Участник"
+msgstr "Қатысушы"
+
+msgid "Хорошее"
+msgstr "Жақсы"
+
+msgid "Чат:"
+msgstr "Чат:"
+
+msgid "Чаты"
+msgstr "Чаттар"
+
+msgid "Язык:"
+msgstr "Тіл:"
+
+msgid "аватар"
+msgstr "аватар"
+
+msgid "книга"
+msgstr "кітап"
+
+msgid "на:"
+msgstr "мынаған:"
+
+msgid "ты предлагаешь:"
+msgstr "сен ұсынасың:"
+
+msgid "Выберите жанр"
+msgstr "Жанрды таңдаңыз"
+
+msgid "Картинка"
+msgstr "Сурет"
+
+msgid "Приватное сообщество"
+msgstr "Жабық қауымдастық"
+
+msgid "Правила сообщества"
+msgstr "Қауымдастық ережелері"
+
+msgid "Любой город"
+msgstr "Кез келген қала"
+
+msgid "Выход"
+msgstr "Шығу"
+
+msgid "Вы уверены, что хотите выйти из аккаунта?"
+msgstr "Аккаунттан шығуға сенімдісіз бе?"
+
+msgid "Выйти"
+msgstr "Шығу"
+
+msgid "Отмена"
+msgstr "Бас тарту"
+
+msgid "Email address"
+msgstr "Электрондық пошта"
+
+msgid "Username"
+msgstr "Пайдаланушы аты"
+
+msgid "City"
+msgstr "Қала"
+
+msgid "Date of birth"
+msgstr "Туған күні"
+
+msgid "Avatar"
+msgstr "Аватар"
+
+msgid "Password"
+msgstr "Құпия сөз"
+
+msgid "Password (again)"
+msgstr "Құпия сөз (қайта)"
+
+msgid "Sign Up"
+msgstr "Аккаунт құру"
+
+msgid "This password is too short. It must contain at least 8 characters."
+msgstr "Құпия сөз кемінде 8 таңбадан тұруы керек."
+
+msgid "This password is too common."
+msgstr "Құпия сөз тым қарапайым."
+
+msgid "This password is entirely numeric."
+msgstr "Құпия сөз тек сандардан тұрмауы керек."
+
+msgid "Email address"
+msgstr "Электрондық пошта"
+
+msgid "Username"
+msgstr "Пайдаланушы аты"
+
+msgid "Password"
+msgstr "Құпия сөз"
+
+msgid "Password (again)"
+msgstr "Құпия сөз (қайта)"
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Құпия сөз жеке деректеріңізге тым ұқсас болмауы керек."
+
+msgid "Your password must contain at least 8 characters."
+msgstr "Құпия сөз кемінде 8 таңбадан тұруы керек."
+
+msgid "Your password can’t be a commonly used password."
+msgstr "Құпия сөз тым қарапайым немесе кең таралған болмауы керек."
+
+msgid "Your password can’t be entirely numeric."
+msgstr "Құпия сөз тек сандардан тұрмауы керек."
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Құпия сөз жеке деректеріңізге тым ұқсас болмауы керек."
+
+msgid "Your password can't be too similar to your other personal information."
+msgstr "Құпия сөз жеке деректеріңізге тым ұқсас болмауы керек."
+
+msgid "Your password must contain at least 8 characters."
+msgstr "Құпия сөз кемінде 8 таңбадан тұруы керек."
+
+msgid "Your password can’t be a commonly used password."
+msgstr "Құпия сөз тым қарапайым немесе кең таралған болмауы керек."
+
+msgid "Your password can't be a commonly used password."
+msgstr "Құпия сөз тым қарапайым немесе кең таралған болмауы керек."
+
+msgid "Your password can’t be entirely numeric."
+msgstr "Құпия сөз тек сандардан тұрмауы керек."
+
+msgid "Your password can't be entirely numeric."
+msgstr "Құпия сөз тек сандардан тұрмауы керек."

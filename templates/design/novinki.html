@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новинки в Каталоге</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color:  #FDFFDA;
+            font-family: "Times New Roman", Times, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        a{text-decoration: none;
+        color: black;}
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #E2E5BA;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+        .back-link {
+            text-decoration: none;
+            color: #000;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .back-link span {
+            font-size: 32px;
+            margin-right: 10px;
+            line-height: 0.8;
+        }
+        .page-title-badge {
+            background:#FDFFDA;
+            border-radius: 30px;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: #000;
+            margin-bottom: 40px;
+            max-width: 250px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .book-item {
+            background:#FDFFDA;
+            border-radius: 20px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            cursor: pointer;
+        }
+
+        .book-item img {
+            width: 100px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .book-info h3 {
+            font-size: 20px;
+            font-weight: 900;
+            margin: 0 0 8px 0;
+            color: #000;
+        }
+
+        .book-info p {
+            font-size: 16px;
+            line-height: 1.45;
+            color: #1a1a1a;
+            margin: 0;
+            font-weight: 400;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <a href="katalog.html" class="back-link">
+            <span>&#10094;</span> Каталог
+        </a>
+
+        <div class="page-title-badge">Новинки</div>
+
+        <div class="book-item">
+            <img src="vavilon.jpg" alt="Вавилон">
+            <a href="babel.html"><div class="book-info">
+                <h3>Ребекка Куанг — «Вавилон»</h3>
+                <p>Обменяю “Вавилон”, состояние хорошее, город Актау.</p>
+            </div></a>
+        </div>
+
+        <div class="book-item">
+            <img src="harrypotter.jpg" alt="Гарри Поттер">
+            <a href="hp.html"><div class="book-info">
+                <h3>Гарри Поттер и Тайная комната</h3>
+                <p>Обменяю книгу в отличном состоянии, город Астана.</p>
+            </div></a>
+        </div>
+
+    </div>
+
+</body>
+</html>

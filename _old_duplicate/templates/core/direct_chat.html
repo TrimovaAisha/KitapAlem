@@ -1,0 +1,33 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}KitapAlem — {% trans "Диалог" %}{% endblock %}
+
+{% block extra_head %}
+  <meta http-equiv="refresh" content="60">
+{% endblock %}
+
+{% block content %}
+  <h2>{% trans "Диалог:" %}  {{ other.username }}</h2>
+
+  <div class="card">
+    <form method="post" class="form">
+      {% csrf_token %}
+      {% include "core/partials/render_form.html" with form=form %}
+      <button class="btn" type="submit">{% trans "Отправить" %}</button>
+    </form>
+  </div>
+
+  <div style="margin-top:14px;">
+    {% for m in chat_messages %}
+      <div class="card" style="margin-bottom:10px;">
+        <div class="muted">
+          {% if m.from_ai %}🤖{% else %}👤{% endif %}
+          <b>{{ m.author.username }}</b> • {{ m.created_at }}
+        </div>
+        <div>{{ m.text|linebreaks }}</div>
+      </div>
+    {% empty %}
+      <p class="muted">{% trans "Пока сообщений нет." %}</p>
+    {% endfor %}
+  </div>
+{% endblock %}

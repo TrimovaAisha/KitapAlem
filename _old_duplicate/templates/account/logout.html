@@ -1,0 +1,45 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}KitapAlem — {% trans "{% trans "Выход" %}" %}{% endblock %}
+
+{% block content %}
+<style>
+  body { background:#f6f7f2; }
+  h2 { text-align:center; margin-bottom:18px; color:#2f2f2f; font-size:26px; }
+
+  .card{
+    background:#fff; border-radius:18px; padding:24px;
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+    margin:0 auto;
+  }
+
+  .muted{ color:#666; font-size:14px; text-align:center; margin:0 0 14px; }
+
+  .btn{
+    width:100%; padding:11px; border-radius:14px;
+    background:#6b6f2c; color:#fff; font-size:15px; font-weight:600;
+    border:none; cursor:pointer; transition:background .2s, transform .1s;
+  }
+  .btn:hover{ background:#5c6026; transform:translateY(-1px); }
+
+  .btn-outline{
+    width:100%; margin-top:10px; padding:11px; border-radius:14px;
+    background:transparent; color:#6b6f2c; font-size:15px; font-weight:600;
+    border:1px solid #c9ccaa; cursor:pointer;
+  }
+  .btn-outline:hover{ background:rgba(107,111,44,.08); }
+</style>
+
+<h2>{% trans "Выйти" %}</h2>
+
+<div class="card" style="max-width:420px">
+  <p class="muted">{% trans "Вы уверены, что хотите выйти из аккаунта?" %}</p>
+
+  <form method="post" action="{{ request.path }}">
+    {% csrf_token %}
+    <button class="btn" type="submit">{% trans "Выйти" %}</button>
+  </form>
+
+  <a class="btn-outline" href="/">{% trans "Отмена" %}</a>
+</div>
+{% endblock %}

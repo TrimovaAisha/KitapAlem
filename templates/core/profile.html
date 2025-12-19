@@ -1,0 +1,115 @@
+{% extends "core/base.html" %}
+{% load static i18n %}
+{% block title %}KitapAlem — {% trans "Профиль" %}{% endblock %}
+{% block content %}
+<style>
+  .profile-box{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.08);display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;}
+  .avatar{width:120px;height:120px;border-radius:18px;object-fit:cover;background:#eee;}
+  .profile-info{min-width:240px;flex:1;}
+  .profile-info h2{margin:0 0 6px;font-size:22px;}
+  .location{color:#666;margin:0;font-size:14px;}
+  .profile-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px;}
+  .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 6px rgba(0,0,0,.08);}
+  .card h3{margin:0 0 10px;font-size:16px;}
+  .muted2{color:#666;font-size:13px;}
+  .list{margin-top:18px;}
+  .item{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 6px rgba(0,0,0,.08);}
+  .item-title{font-weight:600;margin:0 0 6px;}
+  .item-sub{margin:0;color:#666;font-size:13px;}
+  .row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;}
+  .pill{display:inline-block;background:#d5d8a0;border-radius:999px;padding:6px 12px;font-size:13px;}
+</style>
+
+<div class="profile-box">
+  {% if user.avatar %}
+    <img class="avatar" src="{{ user.avatar.url }}" alt="avatar">
+  {% else %}
+    <img class="avatar" src="{% static 'assets/community-placeholder.jpg' %}" alt="avatar">
+  {% endif %}
+  <div class="profile-info">
+    <h2>{{ user.username }}</h2>
+    <p class="location">
+      <i class="fa-solid fa-location-dot"></i>
+      {{ user.city|default:_("Город не указан") }}
+    </p>
+    <p class="location"><i class="fa-regular fa-envelope"></i> {{ user.email }}</p>
+    <div class="profile-links">
+      <a class="btn" href="{% url 'complete_profile' %}">
+        <i class="fa-solid fa-gear"></i> {% trans "Редактировать" %}
+      </a>
+      <a class="btn" href="{% url 'listing_create' %}">
+        <i class="fa-solid fa-file-circle-plus"></i> {% trans "Новое объявление" %}
+      </a>
+      <a class="btn" href="{% url 'community_create' %}">
+        <i class="fa-solid fa-users"></i> {% trans "Новое сообщество" %}
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <h3><i class="fas fa-bullhorn"></i> {% trans "Мои объявления" %}</h3>
+    <p class="muted2">{% trans "Всего:" %} <b>{{ my_listings|length }}</b></p>
+    <a class="btn" href="{% url 'listing_list' %}">{% trans "Открыть маркет" %}</a>
+  </div>
+
+  <div class="card">
+    <h3><i class="fas fa-users"></i> {% trans "Мои сообщества" %}</h3>
+    <p class="muted2">{% trans "Всего:" %} <b>{{ memberships|length }}</b></p>
+    <a class="btn" href="{% url 'chat_list' %}">{% trans "Открыть чаты" %}</a>
+  </div>
+
+  <div class="card">
+    <h3><i class="fas fa-cart-shopping"></i> {% trans "Заявки на обмен" %}</h3>
+    <p class="muted2">
+      {% trans "Входящие:" %} <b>{{ inbox|length }}</b> •
+      {% trans "Исходящие:" %} <b>{{ outbox|length }}</b>
+    </p>
+    <a class="btn" href="{% url 'exchange_inbox' %}">{% trans "Открыть заявки" %}</a>
+  </div>
+</div>
+
+<div class="list">
+  <div class="row">
+    <h3 style="margin:0;">{% trans "Мои объявления" %}</h3>
+  </div>
+
+  {% for l in my_listings %}
+    <div class="item">
+      <div class="row">
+        <div>
+          <p class="item-title">{{ l.book.title }}</p>
+          <p class="item-sub">
+            {{ l.city|default:"—" }} • {{ l.genre.name }} • {{ l.created_at|date:"d.m.Y H:i" }}
+          </p>
+        </div>
+        <a class="btn" href="{% url 'listing_detail' l.pk %}">{% trans "Открыть" %}</a>
+      </div>
+    </div>
+  {% empty %}
+    <p class="muted">{% trans "Пока нет объявлений." %}</p>
+  {% endfor %}
+
+  <div class="row" style="margin-top:18px;">
+    <h3 style="margin:0;">{% trans "Мои сообщества" %}</h3>
+  </div>
+
+  {% for m in memberships %}
+    <div class="item">
+      <div class="row">
+        <div>
+          <p class="item-title">{{ m.community.name }}</p>
+          <p class="item-sub">
+            {% trans "Роль:" %} {{ m.get_role_display }} • {{ m.joined_at|date:"d.m.Y" }}
+          </p>
+        </div>
+        <a class="btn" href="{% url 'community_detail' m.community.pk %}">{% trans "Открыть" %}</a>
+      </div>
+    </div>
+  {% empty %}
+    <p class="muted">{% trans "Ты ещё не вступил(а) ни в одно сообщество." %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

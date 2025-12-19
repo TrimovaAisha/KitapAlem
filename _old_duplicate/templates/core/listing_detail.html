@@ -1,0 +1,45 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}KitapAlem — {{ listing.book.title }}{% endblock %}
+
+{% block content %}
+<div class="listing-card card">  
+
+  <div class="listing-body">
+    <h2 class="listing-title">{{ listing.book.title }}</h2>
+    <div class="listing-author">{{ listing.book.author }}</div>
+
+    {% if listing.book.cover %}
+      <img class="listing-cover" src="{{ listing.book.cover.url }}">
+    {% endif %}
+
+    <div class="listing-meta">
+      <p><b>{% trans "Город:" %}</b> {{ listing.city }}</p>
+      <p><b>{% trans "Жанр:" %}</b> {{ listing.genre.name }}</p>
+      <p><b>{% trans "Состояние:" %}</b> {{ listing.get_condition_display }}</p>
+      <p><b>{% trans "Статус:" %}</b> {{ listing.get_status_display }}</p>
+    </div>
+
+    <div class="listing-desc">
+      <b>{% trans "Описание объявления:" %}</b>
+      <p>{{ listing.text }}</p>
+    </div>
+
+    <div class="listing-date">
+      {% trans "Создано:" %} {{ listing.created_at|date:"d.m.Y H:i" }}
+    </div>
+  </div>
+
+  {% if can_request %}
+  <div class="listing-actions">
+    <a class="btn" href="{% url 'exchange_request' listing.pk %}">
+      {% trans "Отправить заявку на обмен" %}
+    </a>
+    <a class="btn" href="{% url 'direct_start' listing.owner.pk %}">
+      {% trans "Написать владельцу" %}
+    </a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продажа книги — Вавилон</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FDFFDA; 
+            font-family: "Times New Roman", Times, serif; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        a{
+            text-decoration: none;
+            color: black;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #E2E5BA; 
+            padding: 40px;
+            border-radius: 15px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: #000;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-link span {
+            font-size: 32px; 
+            margin-right: 10px;
+            line-height: 0.8;
+        }
+        .title-badge {
+            background-color:#FDFFDA;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 30px;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: #000;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .content-row {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .book-cover {
+            width: 280px;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+            object-fit: cover;
+        }
+        .info-col {
+            flex: 1;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 350px; 
+        }
+
+        .desc-label {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+        .desc-text {
+            font-size: 20px;
+            line-height: 1.4;
+            font-weight: bold;
+            color: #000;
+            margin-top: 0;
+        }
+        .exchange-btn {
+            background-color:#FDFFDA;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 30px;
+            padding: 12px 0;
+            width: 100%; 
+            font-family: "Times New Roman", Times, serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: #000;
+            cursor: pointer;
+            margin-top: auto; 
+            text-align: center;
+            display: block;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <a href="base.html" class="back-link">
+            <span>&#10094;</span> Главная
+        </a>
+        <div class="title-badge">
+       Харуки Мураками Норвежский лес        
+    </div>
+        <div class="content-row">
+            <img src="norwegian.jpg" alt="Обложка книги Вавилон" class="book-cover">
+            <div class="info-col">
+                <div>
+                    <p class="desc-label">Описание</p>
+                    <p class="desc-text">
+            Обменяю Norwegian Wood в отличном состоянии, город — Тараз.</p>
+                </div>
+                <a href="exchange.html" class="exchange-btn">Обменять</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

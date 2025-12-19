@@ -1,0 +1,53 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}KitapAlem — {% trans "Заявки" %}{% endblock %}
+
+{% block content %}
+  <h2>{% trans "Заявки на обмен" %}</h2>
+
+  <h3>{% trans "Входящие" %}</h3>
+  {% for ex in incoming %}
+    <div class="card" style="margin-bottom:10px;">
+      <div>
+        {% blocktrans with from_user=ex.from_user.username book_title=ex.listing.book.title %}
+          <b>{{ from_user }}</b> хочет обмен на: <b>{{ book_title }}</b>
+        {% endblocktrans %}
+        {% if ex.offered_book %} ({% trans "ты предлагаешь:" %}){% endif %}
+      </div>
+
+      <div class="muted">
+        {% trans "Статус:" %} {{ ex.get_status_display }} • {{ ex.created_at }}
+      </div>
+
+      {% if ex.status == "pending" %}
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn" href="{% url 'exchange_update' ex.pk 'confirmed' %}">{% trans "Подтвердить" %}</a>
+          <a class="btn" href="{% url 'exchange_update' ex.pk 'cancelled' %}">{% trans "Отклонить" %}</a>
+          <a class="btn" href="{% url 'exchange_update' ex.pk 'completed' %}">{% trans "Завершить" %}</a>
+        </div>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p class="muted">{% trans "Нет входящих заявок." %}</p>
+  {% endfor %}
+
+  <h3 style="margin-top:18px;">{% trans "Исходящие" %}</h3>
+  {% for ex in outgoing %}
+    <div class="card" style="margin-bottom:10px;">
+      <div>
+        {% blocktrans with to_user=ex.to_user.username book_title=ex.listing.book.title %}
+          Ты отправил(а) заявку пользователю <b>{{ to_user }}</b> на: <b>{{ book_title }}</b>
+        {% endblocktrans %}
+        {% if ex.offered_book %}
+          ({% trans "ты предлагаешь:" %} <b>{{ ex.offered_book.title }}</b>)
+        {% endif %}
+      </div>
+
+      <div class="muted">
+        {% trans "Статус:" %} {{ ex.get_status_display }}• {{ ex.created_at }}
+      </div>
+    </div>
+  {% empty %}
+    <p class="muted">{% trans "Нет исходящих заявок." %}</p>
+  {% endfor %}
+{% endblock %}

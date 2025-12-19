@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Категории книг</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FDFFDA; 
+            font-family: "Times New Roman", Times, serif; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #E2E5BA; 
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+        .back-link {
+            text-decoration: none;
+            color: #000;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-link span {
+            font-size: 32px; 
+            margin-right: 10px;
+            line-height: 0.8;
+        }
+        .page-title-badge {
+            background:#FDFFDA;
+            border-radius: 30px;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 900; 
+            color: #000;
+            margin-bottom: 40px;
+            max-width: 400px; 
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .category-block {
+            background:#FDFFDA;
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+        .category-title {
+            font-size: 26px;
+            font-weight: 900;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #000;
+        }
+        .category-description {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #1a1a1a;
+            font-weight: 400; 
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <a href="katalog.html" class="back-link">
+            <span>&#10094;</span> Каталог
+        </a>
+        <div class="page-title-badge">
+            Категории книг
+        </div>
+        <div class="category-block">
+            <h2 class="category-title">Дарк академия</h2>
+            <p class="category-description">
+                Дарк-академия — это жанр книг о студенческой жизни, тайнах, искусстве, философии и тёмной, атмосферной эстетике учебных заведений.
+            </p>
+        </div>
+        <div class="category-block">
+            <h2 class="category-title">Фэнтези</h2>
+            <p class="category-description">
+                Фэнтези — это жанр книг о вымышленных мирах, магии, необычных существах и приключениях героев.
+            </p>
+        </div>
+        <div class="category-block">
+            <h2 class="category-title">Классика</h2>
+            <p class="category-description">
+                Классика — это книги, проверенные временем, признанные значимыми и важными для мировой литературы.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

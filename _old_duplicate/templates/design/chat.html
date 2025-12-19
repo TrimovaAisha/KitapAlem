@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Kitap Alem — Чаты</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        background-color: #f4f1d5;
+        font-family: Inter, sans-serif;
+    }
+    .logo a {
+        text-decoration: none;
+        color: black;
+    }
+    .search-icon a{
+        text-decoration: none;
+        color: black;
+    }
+    .top {
+        position: relative;
+        padding-top: 40px;
+        text-align: center;
+        font-family: "Playfair Display", serif;
+    }
+    
+    /* СТИЛИ ДЛЯ ВЫПАДАЮЩЕГО МЕНЮ "НАСТРОЙКИ" */
+    .settings-dropdown {
+        position: absolute;
+        right: 12px;
+        top: 120px;
+        display: inline-block;
+        z-index: 10;
+    }
+    .settings-btn {
+        background: #b6d89a;
+        border-radius: 25px;
+        padding: 10px 26px;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s;
+        color: black;
+        text-decoration: none;
+    }
+    .settings-btn:hover {
+        background: #a0c884;
+    }
+    .settings-content {
+        display: none;
+        position: absolute;
+        background-color: white;
+        min-width: 180px;
+        border-radius: 10px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+        z-index: 11;
+        overflow: hidden;
+        margin-top: 5px;
+        right: 0;
+        padding: 0;
+    }
+    .settings-dropdown:hover .settings-content {
+        display: block;
+    }
+    .login-link {
+        color: #333;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        transition: background-color 0.3s;
+        font-weight: 500;
+        border-bottom: 1px solid #eee;
+    }
+    .login-link:hover {
+        background-color: #f1f1f1;
+        color: #2c5c1e;
+    }
+    .language-section {
+        padding: 10px 16px;
+    }
+    .language-label {
+        display: block;
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 5px;
+        font-weight: 500;
+    }
+    .language-section a {
+        color: #333;
+        padding: 8px 0;
+        text-decoration: none;
+        display: block;
+        text-align: left;
+        transition: background-color 0.3s;
+        font-weight: 500;
+        border-radius: 4px;
+        padding-left: 8px;
+    }
+    .language-section a:hover {
+        background-color: #f1f1f1;
+        color: #2c5c1e;
+        padding-left: 12px;
+    }
+    .settings-btn::after {
+        content: " ▼";
+        font-size: 12px;
+    }
+    
+    .search-icon {
+        position: absolute;
+        right: 30px;
+        top: 205px;
+        font-size: 20px;
+        cursor: pointer;
+        z-index: 1;
+    }
+    .sub {
+        position: relative;
+        left: 90px;
+        top: 40px;
+        font-size: 26px;
+    }
+    .logo h1 {
+        font-size: 64px;
+        margin: 0;
+    }
+    .menu {
+        display: flex;
+        justify-content: center;
+        gap: 140px;
+        margin: 45px 0;
+        font-family: "Playfair Display", serif;
+        font-size: 26px;
+    }
+    .menu a {
+        color: black;
+        text-decoration: none;
+    }
+    .menu a:hover {
+      color: #777;}
+    .message-container {
+        width: 80%;
+        margin: 70px auto;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+    .message {
+        background: #e2e5ba;
+        padding: 22px 30px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 18px;
+    }
+    .msg-title {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        text-decoration:none;
+        color: black;
+    }
+    .message a{
+        text-decoration:none;
+        color: black;
+    }
+    .add-btn a{
+        text-decoration:none;
+        color: black;
+    }
+    .add-btn {
+        position: fixed;
+        right: 70px;
+        bottom: 70px;
+        font-size: 50px;
+        cursor: pointer;
+        font-weight: 300;
+    }
+</style>
+</head>
+<body>
+<div class="top">
+    <!-- ЗАМЕНА НА ВЫПАДАЮЩЕЕ МЕНЮ "НАСТРОЙКИ" -->
+    <div class="settings-dropdown">
+        <button class="settings-btn">Настройки</button>
+        <div class="settings-content">
+            <a href="index.html" class="login-link">Войти</a>
+            <div class="language-section">
+                <span class="language-label">Язык:</span>
+                <a href="index-kz.html">Казахский</a>
+                <a href="index.html">Русский</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="search-icon"><a href="search.html">🔍</a></div>
+    <div class="logo">
+        <div class="sub">alem</div>
+        <h1><a href="base.html">Kitap</a></h1>
+    </div>
+</div>
+<div class="menu">
+    <a href="katalog.html">Каталог</a>
+    <a href="market.html">Маркет</a>
+    <a href="chat.html">Чаты</a>
+    <a href="prof.html">Профиль</a>
+</div>
+<div class="message-container">
+    <div class="message">
+        <div>👥</div>
+        <div>
+            <div class="msg-title"><a href="chatAs.html">Ассистент</a></div>
+            <div>Благодарим за использование нашего сайта!</div>
+        </div>
+    </div>
+    <div class="message">
+        <div>👥</div>
+        <div>
+            <div class="msg-title"><a href="chatHermes.html">Сообщество "Гермес"</a></div>
+            <div>Давайте встретимся за чашкой кофе!</div>
+        </div>
+    </div>
+</div>
+<div class="add-btn"><a href="obmen.html">+</a></div>
+</body>
+</html>

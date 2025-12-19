@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}KitapAlem — {% trans "Чаты" %}{% endblock %}
+
+{% block content %}
+  <h2>{% trans "Чаты" %}</h2>
+
+  <h3>{% trans "Сообщества" %}</h3>
+  <div class="grid">
+    {% for m in memberships %}
+      <a class="card" href="{% url 'community_chat' m.community.pk %}">
+        <div class="card-title">
+          <i class="fa-solid fa-users"></i> {{ m.community.name }}
+        </div>
+        <div class="muted">{% trans "Открыть чат сообщества" %}</div>
+      </a>
+    {% empty %}
+      <p class="muted">{% trans "Вы пока не вступили ни в одно сообщество." %}</p>
+    {% endfor %}
+  </div>
+
+  <h3 style="margin-top:18px;">{% trans "Личные" %}</h3>
+  <div class="grid">
+    {% for item in thread_items %}
+      <a class="card" href="{% url 'direct_chat' item.thread.pk %}">
+        <div class="card-title">
+          <i class="fa-regular fa-message"></i> {{ item.other.username }}
+        </div>
+        <div class="muted">{% trans "Открыть диалог" %}</div>
+      </a>
+    {% empty %}
+      <p class="muted">{% trans "Нет личных чатов." %}</p>
+    {% endfor %}
+  </div>
+{% endblock %}

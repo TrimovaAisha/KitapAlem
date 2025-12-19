@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Чат — Kitap Alem</title>
+<!-- Добавьте эту строку для подключения Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        margin: 0;
+        background: #f4f1d5;
+        font-family: Inter, sans-serif;
+    }
+    .top-back a{
+        text-decoration: none;
+        color: black;
+    }
+    .top-back span a{
+        text-decoration: none;
+        color: black;
+    }
+    .chat-wrapper {
+        width: 90%;
+        margin: 40px auto;
+        background: #d6d6ac;
+        padding: 40px;
+        border-radius: 20px;
+        min-height: 80vh;
+    }
+    .top-back {
+        display: flex;
+        align-items: center;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 40px;
+        gap: 10px;
+    }
+    .top-back span {
+        font-size: 30px;
+        cursor: pointer;
+    }
+    .chat-title {
+        display: block;
+        width: 260px;
+        margin: 0 auto 50px;
+        text-align: center;
+        background: #ebeccc;
+        padding: 10px 25px;
+        border-radius: 20px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+    .message-block {
+        max-width: 60%;
+        margin-bottom: 35px;
+        padding: 15px 20px;
+        background: #ebeccc;
+        border-radius: 12px;
+        border: 1px solid #e9e9c9;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+    .from {
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+    .left {
+        margin-left: 0;
+    }
+    .right {
+        margin-left: auto;
+        background: #f7f7db;
+        border-color: #f0f0cf;
+    }
+    
+    /* Контейнер для поля ввода и кнопки */
+    .input-container {
+        width: 90%;
+        margin: 25px auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .field {
+        flex: 1;
+        min-width: 300px;
+        padding: 14px 16px;
+        font-size: 18px;
+        border: none;
+        outline: none;
+        background: #FDFFDA; 
+        border-radius: 20px;
+        font-family: "Playfair Display", serif;
+    }
+    
+    /* Стили для иконки-кнопки */
+    .send-btn {
+        background: #4a6b57;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        transition: background 0.3s;
+    }
+    
+    .send-btn:hover {
+        background: #3a5a47;
+    }
+</style>
+</head>
+<body>
+<div class="chat-wrapper">
+    <div class="top-back">
+        <span><a href="chat.html">❮</a></span><a href="chat.html">Чаты</a>
+    </div>
+    <div class="chat-title">Ассистент Kitap Alem</div>
+    <div class="message-block left">
+        <div class="from">Ассистент</div>
+        Добрый день, вас приветствует ваш ассистент Kitap Alem! У вас есть вопросы?
+    </div>
+    <div class="message-block right">
+        <div class="from">Вы</div>
+        Здравствуйте, какую проблему решает данный проект?
+    </div>
+    <div class="message-block left">
+        <div class="from">Ассистент</div>
+        Наш проект решает проблему доступности книг для граждан и жителей Республики Казахстан!
+    </div>
+    <div class="message-block right">
+        <div class="from">Вы</div>
+        Отличная идея! Благодарю за обслуживание
+    </div>
+    <div class="message-block left">
+        <div class="from">Ассистент</div>
+        Благодарим вас за вовлеченность по нашему проекту Kitap Alem
+    </div>
+    <div class="input-container">
+        <input type="text" class="field" placeholder="Сообщение">
+        <button class="send-btn">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+</div>
+</body>
+</html>

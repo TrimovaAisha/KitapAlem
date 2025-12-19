@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Kitap Alem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background-color: #f4f1d5;
+            font-family: Inter, sans-serif;}
+        .logo a {
+            text-decoration: none;
+            color: black;}
+        .search a{
+             text-decoration: none;
+            color: black;}
+        .top {
+            position: relative;
+            padding-top: 40px;}
+        
+        /* СТИЛИ ДЛЯ ВЫПАДАЮЩЕГО МЕНЮ "НАСТРОЙКИ" */
+        .settings-dropdown {
+            position: absolute;
+            right: 12px;
+            top: 120px;
+            display: inline-block;
+            z-index: 10;
+        }
+        .settings-btn {
+            background: #b6d89a;
+            border-radius: 25px;
+            padding: 10px 26px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            color: black;
+            text-decoration: none;
+        }
+        .settings-btn:hover {
+            background: #a0c884;
+        }
+        .settings-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 180px;
+            border-radius: 10px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 11;
+            overflow: hidden;
+            margin-top: 5px;
+            right: 0;
+            padding: 0;
+        }
+        .settings-dropdown:hover .settings-content {
+            display: block;
+        }
+        .login-link {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            transition: background-color 0.3s;
+            font-weight: 500;
+            border-bottom: 1px solid #eee;
+        }
+        .login-link:hover {
+            background-color: #f1f1f1;
+            color: #2c5c1e;
+        }
+        .language-section {
+            padding: 10px 16px;
+        }
+        .language-label {
+            display: block;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .language-section a {
+            color: #333;
+            padding: 8px 0;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            transition: background-color 0.3s;
+            font-weight: 500;
+            border-radius: 4px;
+            padding-left: 8px;
+        }
+        .language-section a:hover {
+            background-color: #f1f1f1;
+            color: #2c5c1e;
+            padding-left: 12px;
+        }
+        .settings-btn::after {
+            content: " ▼";
+            font-size: 12px;
+        }
+        
+        .search {
+            position: absolute;
+            right: 30px;
+            top: 205px;  
+            font-size: 20px;
+            z-index: 1;}
+        .logo {
+            text-align: center;
+            font-family: "Playfair Display", serif;}
+        .logo h1 {
+            font-size: 64px;
+            margin: 0;}
+        .logo span {
+            position: relative;
+            left: 90px;
+            top: 40px;
+            font-size: 26px;}
+        .menu {
+            display: flex;
+            justify-content: center;
+            gap: 140px;
+            margin: 45px 0;
+            font-family: "Playfair Display", serif;
+            font-size: 26px;}
+        .menu a {
+            color: black;
+            text-decoration: none;}
+        .menu a:hover {
+            color: #777;}
+        .blocks {
+            width: 90%;
+            margin: 80px auto;
+            display: flex;
+            justify-content: space-between;
+        }
+        .blocks a{
+            text-decoration: none;
+            color: black;
+        }
+        .block {
+            width: 200px;
+            background: #e2e5ba;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+            font-weight: 700;}
+    </style>
+</head>
+<body>
+<div class="top">
+    <div class="settings-dropdown">
+        <button class="settings-btn">Настройки</button>
+        <div class="settings-content">
+            <a href="index.html" class="login-link">Войти</a>
+            <div class="language-section">
+                <span class="language-label">Язык:</span>
+                <a href="index-kz.html">Казахский</a>
+                <a href="index.html">Русский</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="search"><a href="search.html">🔍</a></div>
+    <div class="logo">
+        <span>alem</span>
+        <h1><a href="base.html">Kitap</a></h1>
+    </div>
+</div>
+<div class="menu">
+    <a href="katalog.html">Каталог</a>
+    <a href="market.html">Маркет</a>
+    <a href="chat.html">Чаты</a>
+    <a href="prof.html">Профиль</a>
+</div>
+<div class="blocks">
+    <div class="block"><a href="bc.html">Категории <br>книг</a></div>
+    <div class="block"><a href="communities.html">Сообщества</a></div>
+    <div class="block"><a href="novinki.html">Новинки</a></div>
+</div>
+</body>
+</html>
